@@ -1,0 +1,5 @@
+const AWS_ACCESS_KEY = "AKIAIOSFODNN7EXAMPLE";
+
+Module.exports ={
+    AWS_ACCESS_KEY
+};
