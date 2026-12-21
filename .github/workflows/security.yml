@@ -1,4 +1,4 @@
-gicaaaaaaaaatname: Security Pipeline
+name: Security Pipeline
 
 on:
   push:
@@ -38,24 +38,23 @@ jobs:
         uses: semgrep/semgrep-action@v1
         with:
           config: p/security-audit
-
+          
   trivy-fs:
-  name:trivy Filesystem scan
-  runs-on: ubuntu-latest
-  steps:
-   -name: checkout repository
-    uses: actions/checkout@v4
+    name: Trivy Filesystem Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  -name:Run trivy
-    uses:
-aquasecurity/trivy-action@0.36.0
-    with:
-    scan-type: fsscan-ref:
-    format:table
-    severity: HIGH,CRITICAL
-    ignore-unfixed: true
-    exit-code: '1'
-
+      - name: Run Trivy
+        uses: aquasecurity/trivy-action@0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: table
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
 
 
 
